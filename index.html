@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ながれぼしナビ — 初心者のための流星群・星座さがしアプリ</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+         margin: 0; background: linear-gradient(180deg, #0b0e23 0%, #1a1f4b 60%, #3b2d6e 100%);
+         color: #e8eaf6; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; text-align: center; }
+  .icon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+  h1 { font-size: 2rem; margin: 20px 0 4px; }
+  .tagline { color: #b3bcf5; font-size: 1.05rem; margin-bottom: 36px; }
+  .features { text-align: left; display: inline-block; margin: 0 auto; line-height: 2.1; }
+  .features li { list-style: none; }
+  .features li::before { content: "✨ "; }
+  .note { color: #9fa8da; font-size: .85rem; margin-top: 40px; }
+  a { color: #82b1ff; }
+  .badge { margin-top: 28px; color: #b3bcf5; font-size: .9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="icon" src="icon.png" alt="ながれぼしナビ アイコン">
+  <h1>ながれぼしナビ</h1>
+  <p class="tagline">スマホをかざすだけ。初心者のための流星群・星座さがしアプリ</p>
+  <ul class="features">
+    <li>矢印をたどるだけで流星群の輻射点が見つかる</li>
+    <li>向けた方向の星座・星の名前をリアルタイム表示</li>
+    <li>北斗七星・夏の大三角をひと目で強調表示</li>
+    <li>月の満ち欠け・惑星の位置もわかる</li>
+    <li>月明かり×雲量から「今夜の見える度」を判定</li>
+    <li>極大日リマインダー通知つき・完全無料</li>
+  </ul>
+  <p class="badge">対応: iPhone (iOS 17以降) / 日本語</p>
+  <p class="note">
+    <a href="privacy.html">プライバシーポリシー</a><br>
+    恒星データ: HYG Database (CC BY-SA 4.0) / 星座線: d3-celestial (BSD-3) /
+    流星群情報: 国立天文台・IMO / 天気: Open-Meteo.com
+  </p>
+</div>
+</body>
+</html>
