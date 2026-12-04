@@ -2,48 +2,417 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ながれぼしナビ — 初心者のための流星群・星座さがしアプリ</title>
-<style>
-  :root { color-scheme: dark; }
-  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
-         margin: 0; background: linear-gradient(180deg, #0b0e23 0%, #1a1f4b 60%, #3b2d6e 100%);
-         color: #e8eaf6; min-height: 100vh; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; text-align: center; }
-  .icon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 8px 32px rgba(0,0,0,.5); }
-  h1 { font-size: 2rem; margin: 20px 0 4px; }
-  .tagline { color: #b3bcf5; font-size: 1.05rem; margin-bottom: 36px; }
-  .features { text-align: left; display: inline-block; margin: 0 auto; line-height: 2.1; }
-  .features li { list-style: none; }
-  .features li::before { content: "✨ "; }
-  .note { color: #9fa8da; font-size: .85rem; margin-top: 40px; }
-  a { color: #82b1ff; }
-  .badge { margin-top: 28px; color: #b3bcf5; font-size: .9rem; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ながれぼしナビ — 流れ星の方向を、かざすだけで案内する星空アプリ</title>
+<meta name="description" content="スマホを空にかざすと、流星群の流れ星が飛び出してくる方向まで矢印で案内。見頃・月明かり・雲の予報もまとめて確認できる、iPhone・iPad向けの星空アプリです。">
+<meta name="theme-color" content="#060720">
+<meta name="apple-itunes-app" content="app-id=6797236878">
+<link rel="canonical" href="https://novarbs.github.io/nagareboshi-navi/">
+<link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ながれぼしナビ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ながれぼしナビ — 流れ星は、どこを見ればいい?">
+<meta property="og:description" content="スマホを空にかざすと、流れ星が飛び出してくる方向まで矢印で案内。見頃・月明かり・雲の予報もまとめて確認できる星空アプリ。">
+<meta property="og:url" content="https://novarbs.github.io/nagareboshi-navi/">
+<meta property="og:image" content="https://novarbs.github.io/nagareboshi-navi/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ながれぼしナビ","operatingSystem":"iOS 17.0 以降","applicationCategory":"ReferenceApplication","inLanguage":"ja","description":"スマホを空にかざすと、流星群の流れ星が飛び出してくる方向まで矢印で案内する、iPhone・iPad向けの星空アプリ。","url":"https://novarbs.github.io/nagareboshi-navi/","image":"https://novarbs.github.io/nagareboshi-navi/assets/img/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"novarbs"}}
+</script>
 </head>
 <body>
-<div class="wrap">
-  <img class="icon" src="icon.png" alt="ながれぼしナビ アイコン">
-  <h1>ながれぼしナビ</h1>
-  <p class="tagline">スマホをかざすだけ。初心者のための流星群・星座さがしアプリ</p>
-  <ul class="features">
-    <li>矢印をたどるだけで流星群の輻射点が見つかる</li>
-    <li>向けた方向の星座・星の名前をリアルタイム表示</li>
-    <li>北斗七星・夏の大三角をひと目で強調表示</li>
-    <li>月の満ち欠け・惑星の位置もわかる</li>
-    <li>月明かり×雲量から「今夜の見える度」を判定</li>
-    <li>極大日リマインダー通知つき</li>
-    <li>無料(広告あり・アプリ内購入で広告を非表示にできます)</li>
-  </ul>
-  <p class="badge">対応: iPhone・iPad (iOS 17以降) / 日本語</p>
-  <p class="badge"><a href="story.html">このアプリを作った理由</a></p>
-  <h2 id="support" style="font-size:1.1rem;margin-top:2rem">サポート・お問い合わせ</h2>
-  <p class="note">不具合の報告やご要望は、<a href="https://github.com/novarbs/nagareboshi-navi/issues">GitHubのIssue</a>からお寄せください。</p>
-  <p class="note">
-    <a href="privacy.html">プライバシーポリシー</a><br>
-    恒星データ: HYG Database (CC BY-SA 4.0) / 星座線: Stellarium modern sky culture (CC BY-SA 4.0) /
-    流星群情報: 国立天文台・IMO / 天気: Open-Meteo.com
-  </p>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="ながれぼしナビ トップ">
+      <img src="assets/img/icon-192.webp" width="34" height="34" alt="">
+      <span>ながれぼしナビ</span>
+    </a>
+    <nav class="nav" aria-label="ページ内の案内">
+      <a href="#features">機能</a>
+      <a class="wide" href="#showers">流星群</a>
+      <a class="wide" href="story.html">作った理由</a>
+      <a href="#support">サポート</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ヒーロー -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <span class="twinkle" style="left:11%;top:19%"></span>
+    <span class="twinkle" style="left:31%;top:9%;animation-delay:-1.4s"></span>
+    <span class="twinkle" style="left:46%;top:34%;animation-delay:-3.1s"></span>
+    <span class="twinkle" style="left:74%;top:11%;animation-delay:-2.2s"></span>
+    <span class="twinkle" style="left:90%;top:37%;animation-delay:-4s"></span>
+    <span class="twinkle" style="left:21%;top:52%;animation-delay:-.7s"></span>
+    <div class="radiant">
+      <svg class="reticle" viewBox="0 0 92 92" fill="none" stroke="currentColor"><circle cx="46" cy="46" r="44" opacity=".45"/><circle cx="46" cy="46" r="26" stroke-width="2"/><path d="M46 12v16M46 64v16M12 46h16M64 46h16" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="radiant-label">輻射点</span>
+      <span class="meteor" style="--a:-148deg;--l:130px;--to:360px;--t:29s;--d:.5s"></span>
+      <span class="meteor" style="--a:-104deg;--l:110px;--to:260px;--t:23s;--d:7s"></span>
+      <span class="meteor" style="--a:-58deg;--l:150px;--to:380px;--t:31s;--d:12s"></span>
+      <span class="meteor" style="--a:-18deg;--l:170px;--to:460px;--t:27s;--d:3.5s"></span>
+      <span class="meteor" style="--a:24deg;--l:140px;--to:400px;--t:25s;--d:16s"></span>
+      <span class="meteor" style="--a:68deg;--l:120px;--to:320px;--t:33s;--d:9.5s"></span>
+      <span class="meteor" style="--a:118deg;--l:160px;--to:430px;--t:29s;--d:20s"></span>
+      <span class="meteor" style="--a:162deg;--l:180px;--to:520px;--t:37s;--d:14s"></span>
+    </div>
+    <div class="glow"></div>
+    <svg class="ridge far" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice">
+      <path fill="#2b2779" d="M0 150C110 118 210 142 330 118 440 96 520 58 640 92c118 34 182 56 300 28 122-29 190-80 320-36 122 41 222 28 340 54V260H0Z"/>
+      <path fill="#12134a" d="M0 190C150 150 250 196 400 172c130-21 220-58 370-30 140 26 190 62 330 44 150-19 260-60 500-22V260H0Z"/>
+    </svg>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">iPhone・iPad向け 星空ナビ</p>
+      <h1 id="hero-title"><span class="p">流れ星は、</span><span class="p">どこを見れば</span><span class="p">いい?</span></h1>
+      <p class="lead"><span class="p">スマホを空にかざすと、</span><span class="p">流れ星が飛び出してくる</span><span class="p">方向まで</span><span class="p">矢印が案内します。</span><span class="p">見頃も、</span><span class="p">月明かりも、</span><span class="p">雲の予報も</span><span class="p">ひと目で。</span><span class="p">はじめて流星群を見る</span><span class="p">人のための</span><span class="p">星空アプリです。</span></p>
+      <div class="cta">
+        <span data-store><span class="soon"><i></i>App Storeで近日公開</span></span>
+        <a class="link down" href="#features">機能を見る<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+      </div>
+      <ul class="facts">
+        <li>無料</li>
+        <li>iPhone・iPad</li>
+        <li>iOS 17以降</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="phone">
+        <video data-autoplay muted loop playsinline preload="metadata" poster="assets/img/tour-poster.webp" width="540" height="1170" aria-label="アプリの画面の動画。矢印をたどって輻射点を見つけ、オリオン座をさがし、時間を進めて、流星群の予報を確かめる様子">
+          <source src="assets/media/tour.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <svg class="ridge" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><path id="pine" d="M0-52 10-33H6L15-16H9L19 0H3v7H-3V0H-19L-9-16h-6L-6-33h-4Z"/></defs>
+    <g fill="#05061a">
+      <path d="M0 215C140 180 260 205 420 190 560 176 660 150 800 172c140 22 240 42 380 24 140-18 260-28 420 0V260H0Z"/>
+      <use href="#pine" transform="translate(96 204) scale(.8)"/>
+      <use href="#pine" transform="translate(128 201) scale(1.15)"/>
+      <use href="#pine" transform="translate(166 199) scale(.9)"/>
+      <use href="#pine" transform="translate(204 198) scale(1.25)"/>
+      <use href="#pine" transform="translate(238 198) scale(.75)"/>
+      <use href="#pine" transform="translate(520 181) scale(.7)"/>
+      <use href="#pine" transform="translate(548 179) scale(1)"/>
+      <use href="#pine" transform="translate(1066 207) scale(.95)"/>
+      <use href="#pine" transform="translate(1096 206) scale(.7)"/>
+      <use href="#pine" transform="translate(1262 190) scale(.85)"/>
+      <use href="#pine" transform="translate(1296 187) scale(1.2)"/>
+      <use href="#pine" transform="translate(1338 184) scale(.9)"/>
+      <use href="#pine" transform="translate(1376 182) scale(1.3)"/>
+      <use href="#pine" transform="translate(1410 183) scale(.7)"/>
+      <!-- 望遠鏡 -->
+      <g transform="translate(700 167)">
+        <path d="M0-34-15 3M0-34 15 3M0-34 1 4" fill="none" stroke="#05061a" stroke-width="3.2" stroke-linecap="round"/>
+        <g transform="translate(0 -37) rotate(-32)"><rect x="-26" y="-6.5" width="46" height="13" rx="3"/><rect x="17" y="-8.5" width="17" height="17" rx="3"/><rect x="-34" y="-3.5" width="10" height="7" rx="2"/></g>
+      </g>
+    </g>
+  </svg>
+</section>
+
+<!-- 導入 -->
+<section class="statement">
+  <div class="wrap">
+    <p class="reveal"><span class="q">「今夜は流れ星が見えるかも」。</span><br><span class="p">ニュースでそう聞いても、</span><span class="p">空のどこを見ればいいのかは、</span><span class="p">なかなか分かりません。</span><br><em><span class="p">その「どこ」を、</span><span class="p">空の上で指し示すアプリです。</span></em></p>
+  </div>
+</section>
+
+<!-- 機能 -->
+<div id="features">
+
+<section class="feature" aria-labelledby="f1">
+  <div class="wrap feature-grid">
+    <div class="copy reveal">
+      <p class="kicker"><span class="num">01</span><span class="bar-line"></span>かざす</p>
+      <h2 id="f1"><span class="p">矢印をたどると、</span><span class="p">流れ星の出どころに着く。</span></h2>
+      <p>流星群の流れ星は、空のある一点から<span class="nw">放射状に</span>飛び出すように見えます。この点を<span class="nw">「輻射点(ふくしゃてん)」</span>といいます。</p>
+      <p>スマホを空にかざして矢印をたどれば、<span class="nw">輻射点が</span>どこにあるかが分かります。見つけたら、あとはそのあたりを中心に、空全体を広く眺めるだけです。</p>
+      <ul class="points">
+        <li>向けた方向の星座と星の名前を、その場で表示</li>
+        <li>北斗七星や季節の大三角は、オレンジ色で強調</li>
+        <li>カメラの映像に星座を重ねるARモード</li>
+      </ul>
+    </div>
+    <figure class="visual reveal d1">
+      <div class="stage">
+        <div class="phone"><img src="assets/img/shot-radiant.webp" width="660" height="1435" loading="lazy" decoding="async" alt="観測の画面。ふたご座の星座絵の上に輻射点の印が出て、「輻射点をとらえました」と表示されている"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="feature flip" aria-labelledby="f2">
+  <div class="wrap feature-grid">
+    <div class="copy reveal">
+      <p class="kicker"><span class="num">02</span><span class="bar-line"></span>たしかめる</p>
+      <h2 id="f2"><span class="p">今夜、見えそうか。</span><span class="p">ひとつの画面で。</span></h2>
+      <p>次の流星群がいちばんの見頃を迎えるまで、あと何日か。今夜の月の明るさ、雲の予報、輻射点の高さはどうか。</p>
+      <p>出かける前に知りたいことを、ひとつの画面にまとめました。</p>
+      <ul class="points">
+        <li>今夜の見えやすさを4段階で表示</li>
+        <li>これから1年の流星群を、月明かりの条件つきで一覧</li>
+        <li>見頃の夜とその前日に、通知でお知らせ</li>
+      </ul>
+    </div>
+    <figure class="visual reveal d1">
+      <div class="stage">
+        <div class="phone"><img src="assets/img/shot-shower.webp" width="660" height="1435" loading="lazy" decoding="async" alt="流星群の画面。ふたご座流星群の極大までの残り時間と、今夜の月齢・月の明るさ・輻射点の高さ・雲の予報が並んでいる"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="feature" aria-labelledby="f3">
+  <div class="wrap feature-grid">
+    <div class="copy reveal">
+      <p class="kicker"><span class="num">03</span><span class="bar-line"></span>さがす</p>
+      <h2 id="f3"><span class="p">見たい星を選ぶと、</span><span class="p">そこまで案内。</span></h2>
+      <p>星座、明るい星、月と惑星、国際宇宙ステーション(ISS)。名前を選ぶと、その方向まで矢印で案内します。</p>
+      <p>まだ昇っていない星は、昇ってくる時刻が分かります。</p>
+      <ul class="points">
+        <li>星座の名前をタップすると、解説を表示(全88星座)</li>
+        <li>肉眼で見える5等星まで、約1,700個の星を収録</li>
+        <li>ISSが見える時刻を、30日先まで予報</li>
+      </ul>
+    </div>
+    <figure class="visual reveal d1">
+      <div class="stage">
+        <div class="duo">
+          <div class="phone back"><img src="assets/img/shot-search.webp" width="660" height="1435" loading="lazy" decoding="async" alt="「さがす」の画面。流星群の輻射点、月と惑星、ISS、北斗七星などの一覧"></div>
+          <div class="phone front"><img src="assets/img/shot-orion.webp" width="660" height="1435" loading="lazy" decoding="async" alt="観測の画面。オリオン座に印が出て、「オリオン座をとらえました」と表示されている"></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="feature" aria-label="出かける前と、現地で">
+  <div class="wrap">
+    <p class="kicker reveal"><span class="num">04</span><span class="bar-line"></span>そなえる</p>
+    <div class="pair">
+      <article class="reveal">
+        <div class="stage"><div class="phone"><img src="assets/img/shot-time.webp" width="660" height="1435" loading="lazy" decoding="async" alt="観測の画面。時間を動かすスライダーで、数時間後の空を表示している"></div></div>
+        <div class="copy">
+          <h3><span class="p">数時間後の空を、</span><span class="p">先に見ておく。</span></h3>
+          <p>スライダーを動かすと、24時間先までの星空を表示します。見たい星座が高く昇る時間を、出かける前に確かめられます。</p>
+        </div>
+      </article>
+      <article class="reveal d1">
+        <div class="stage"><div class="phone"><img src="assets/img/shot-night.webp" width="660" height="1435" loading="lazy" decoding="async" alt="夜間モードの観測画面。画面全体が赤い表示になっている"></div></div>
+        <div class="copy">
+          <h3><span class="p">暗さに慣れた目を、</span><span class="p">守る。</span></h3>
+          <p>夜間モードは、画面全体を赤い表示に切り替えます。暗い場所で時間をかけて慣らした目を、スマホの光でもとに戻しません。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 </div>
+
+<!-- ほかにも -->
+<section class="section" aria-labelledby="more-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 id="more-title">ほかにも、できること。</h2>
+    </div>
+    <ul class="tiles reveal">
+      <li class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17l4-7 5 3 5-8"/><circle cx="5" cy="17" r="1.5" fill="currentColor"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><circle cx="14" cy="13" r="1.5" fill="currentColor"/><circle cx="19" cy="5" r="1.5" fill="currentColor"/></svg>
+        <h3>星座絵</h3>
+        <p>星の並びに、星座のイラストを重ねて表示。どこが頭でどこが足か、ひと目で分かります。</p>
+      </li>
+      <li class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-1.8-1.3-4-2-6.5-2H4v13h1.5c2.5 0 4.7.7 6.5 2 1.8-1.3 4-2 6.5-2H20v-13h-1.5c-2.5 0-4.7.7-6.5 2zM12 6.5v13"/></svg>
+        <h3>観測ガイド</h3>
+        <p>流れ星を見るコツと、スマホで撮る方法を収録。はじめての夜でも迷いません。</p>
+      </li>
+      <li class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16M12 4 9.5 6.5M12 4l2.5 2.5M12 20l-2.5-2.5M12 20l2.5-2.5M4 12l2.5-2.5M4 12l2.5 2.5M20 12l-2.5-2.5M20 12l-2.5 2.5"/></svg>
+        <h3>手動モード</h3>
+        <p>部屋の中や昼間でも、指でなぞって空を見回せます。今夜の予習にどうぞ。</p>
+      </li>
+      <li class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.3"/><circle cx="19.4" cy="7.4" r="1.3" fill="currentColor"/></svg>
+        <h3>月と惑星</h3>
+        <p>月と惑星の位置を星図に表示します。月齢と月の明るさも確認できます。</p>
+      </li>
+      <li class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.2 5.6 1.3-5.6 1.3-1.9 5.2-1.9-5.2-5.6-1.3 5.6-1.3z"/><path d="M18.5 15.5v4M16.5 17.5h4M5.5 16.5v3M4 18h3"/></svg>
+        <h3>天の川</h3>
+        <p>夏と冬の空を横切る天の川を、濃淡つきで描きます。暗い空で探す目印に。</p>
+      </li>
+      <li class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.6"/><path d="M10.5 17.5h3"/></svg>
+        <h3>iPadにも対応</h3>
+        <p>大きな画面で、星図を広く見渡せます。家族で一緒に見るときに。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 一年の流星群 -->
+<section class="section showers" id="showers" aria-labelledby="showers-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker"><span class="bar-line"></span>流星群</p>
+      <h2 id="showers-title"><span class="p">流星群は、</span><span class="p">一年じゅうやってくる。</span></h2>
+      <p>おもな9つの流星群に対応しています。アプリは季節に合わせて、案内する流星群を自動で切り替えます。</p>
+    </div>
+    <ul class="shower-list reveal">
+      <li class="shower big" data-peak="01-04">
+        <p class="shower-month"><b>1</b><span>月</span><small>上旬</small></p>
+        <div><h3 class="shower-name">しぶんぎ座流星群<span class="tag">三大流星群</span></h3><p class="shower-note">活動のピークが数時間と短く、年によって見え方が大きく変わります。</p></div>
+      </li>
+      <li class="shower" data-peak="04-22">
+        <p class="shower-month"><b>4</b><span>月</span><small>下旬</small></p>
+        <div><h3 class="shower-name">4月こと座流星群</h3><p class="shower-note">1時間に10個ほど。まれに、突然数が増えることがあります。</p></div>
+      </li>
+      <li class="shower" data-peak="05-06">
+        <p class="shower-month"><b>5</b><span>月</span><small>上旬</small></p>
+        <div><h3 class="shower-name">みずがめ座η流星群</h3><p class="shower-note">ハレー彗星が残したチリの流れ星。日本では明け方が見頃です。</p></div>
+      </li>
+      <li class="shower" data-peak="07-30">
+        <p class="shower-month"><b>7</b><span>月</span><small>下旬</small></p>
+        <div><h3 class="shower-name">みずがめ座δ南流星群</h3><p class="shower-note">7月の末を中心に、ゆるやかに長く続きます。</p></div>
+      </li>
+      <li class="shower big" data-peak="08-13">
+        <p class="shower-month"><b>8</b><span>月</span><small>中旬</small></p>
+        <div><h3 class="shower-name">ペルセウス座流星群<span class="tag">三大流星群</span></h3><p class="shower-note">夏休みの時期で観察しやすく、明るい流れ星が多い流星群です。</p></div>
+      </li>
+      <li class="shower" data-peak="10-21">
+        <p class="shower-month"><b>10</b><span>月</span><small>下旬</small></p>
+        <div><h3 class="shower-name">オリオン座流星群</h3><p class="shower-note">こちらもハレー彗星のチリ。速く、光の筋を残すものが多く見られます。</p></div>
+      </li>
+      <li class="shower" data-peak="11-18">
+        <p class="shower-month"><b>11</b><span>月</span><small>中旬</small></p>
+        <div><h3 class="shower-name">しし座流星群</h3><p class="shower-note">過去に何度も大出現した流星群。ふだんの年は控えめです。</p></div>
+      </li>
+      <li class="shower big" data-peak="12-14">
+        <p class="shower-month"><b>12</b><span>月</span><small>中旬</small></p>
+        <div><h3 class="shower-name">ふたご座流星群<span class="tag">三大流星群</span></h3><p class="shower-note">一晩じゅう見やすく、数も年間で最大級。はじめての人におすすめです。</p></div>
+      </li>
+      <li class="shower" data-peak="12-22">
+        <p class="shower-month"><b>12</b><span>月</span><small>下旬</small></p>
+        <div><h3 class="shower-name">こぐま座流星群</h3><p class="shower-note">北極星のあるこぐま座から流れる、小規模な流星群です。</p></div>
+      </li>
+    </ul>
+    <p class="legend">時期は毎年の目安です。その年の見頃の日時と月明かりの条件は、アプリで確認できます。</p>
+  </div>
+</section>
+
+<!-- 作った理由 -->
+<section class="section story" aria-label="このアプリを作った理由">
+  <div class="wrap reveal">
+    <blockquote><span class="p">星を観て感動することに、</span><span class="p">資格はいりません。</span></blockquote>
+    <p class="by">開発者 novarbs</p>
+    <a class="link" href="story.html">このアプリを作った理由を読む<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+</section>
+
+<!-- 料金 -->
+<section class="section" style="padding-top:0" aria-labelledby="price-title">
+  <div class="wrap">
+    <div class="price reveal">
+      <h2 id="price-title"><span class="p">無料で、</span><span class="p">ぜんぶ使えます。</span></h2>
+      <p>空を見る「観測」の画面に、広告は出しません。広告が出るのは「流星群」と「設定」の画面の下だけで、夜間モード中はどの画面にも出ません。一度きりの購入で、広告をずっと非表示にすることもできます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- よくある質問とサポート -->
+<section class="section" style="padding-top:0" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="split">
+      <div class="section-head reveal">
+        <p class="kicker"><span class="bar-line"></span>よくある質問</p>
+        <h2 id="faq-title"><span class="p">使う前に、</span><span class="p">気になること。</span></h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>位置情報は何に使われますか?</summary>
+          <p class="a">いまいる場所から見える星空を計算するために使います。計算は端末の中だけで行います。雲の予報を取得するときに限り、おおよその位置(小数第3位に丸めた緯度・経度)を、気象データの提供元である Open-Meteo に送ります。位置情報を許可しない場合は、東京の空として表示します。くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+        </details>
+        <details>
+          <summary>表示される方角がずれることがあります。</summary>
+          <p class="a">方角にはスマホの磁気コンパスを使っているため、10°ほどずれることがあります。金属や磁石の近くを避けて、スマホを8の字に動かすと精度が戻ります。</p>
+        </details>
+        <details>
+          <summary>街の中でも流れ星は見えますか?</summary>
+          <p class="a">明るい流れ星は見えますが、数は少なくなります。街灯りが少なく、空が広く見える場所ほどたくさん見えます。暗い場所に出てから目が慣れるまで、15分ほど待つのがコツです。</p>
+        </details>
+        <details>
+          <summary>部屋の中や昼間でも試せますか?</summary>
+          <p class="a">試せます。「センサー」のボタンを押して「手動」に切り替えると、指でなぞって空を見回せます。「時間」を動かせば、今夜の空を昼のうちに確かめられます。</p>
+        </details>
+        <details>
+          <summary>どの機種で使えますか?</summary>
+          <p class="a">iOS 17以降のiPhoneとiPadで使えます。表示は日本語です。</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="support reveal" id="support" style="margin-top:clamp(56px,8vw,96px)">
+      <h2>サポート・お問い合わせ</h2>
+      <p>不具合の報告やご要望は、GitHubのIssueからお寄せください。</p>
+      <a class="link" href="https://github.com/novarbs/nagareboshi-navi/issues" rel="noopener">GitHubのIssueを開く<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 最後の案内 -->
+<section class="closing" aria-labelledby="closing-title">
+  <div class="wrap reveal">
+    <img src="assets/img/icon-384.webp" width="96" height="96" loading="lazy" decoding="async" alt="ながれぼしナビのアイコン">
+    <h2 id="closing-title"><span class="p">晴れた夜に、</span><span class="p">空へかざしてみてください。</span></h2>
+    <p>流れ星は、空全体に流れます。</p>
+    <span data-store><span class="soon"><i></i>App Storeで近日公開</span></span>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="./">
+        <img src="assets/img/icon-192.webp" width="30" height="30" loading="lazy" alt="">
+        <span>ながれぼしナビ</span>
+      </a>
+      <nav class="foot-nav" aria-label="サイト内の案内">
+        <a href="story.html">作った理由</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="#support">サポート</a>
+      </nav>
+    </div>
+    <ul class="credits">
+      <li><b>恒星データ</b> HYG Database © Astronomy Nexus (CC BY-SA 4.0)</li>
+      <li><b>星座線</b> Stellarium modern sky culture (CC BY-SA 4.0)</li>
+      <li><b>星座絵</b> Johan Meuris (Free Art License)</li>
+      <li><b>天の川</b> d3-celestial © Olaf Frohn (BSD-3-Clause)</li>
+      <li><b>流星群情報</b> 国立天文台「ほしぞら情報」・IMO Meteor Shower Calendar</li>
+      <li><b>天気</b> Open-Meteo.com (CC BY 4.0)</li>
+      <li><b>ISSの軌道</b> CelesTrak / SatelliteKit (MIT License)</li>
+    </ul>
+    <p class="fine">iPhone、iPadは、米国および他の国々で登録されたApple Inc.の商標です。App Storeは、Apple Inc.のサービスマークです。<br>© 2026 novarbs</p>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
