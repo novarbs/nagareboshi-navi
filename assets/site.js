@@ -68,23 +68,4 @@
     }
   }
 
-  // App Storeで公開されたら、「近日公開」を入手ボタンに自動で切り替える。
-  // Appleの公開情報(iTunes Search API)に、このアプリが載っているかだけを問い合わせる。
-  const slots = document.querySelectorAll('[data-store]');
-  if (slots.length && window.fetch) {
-    const APP_ID = '6797236878';
-    fetch(`https://itunes.apple.com/lookup?id=${APP_ID}&country=jp`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data || !data.resultCount) return;
-        slots.forEach((slot) => {
-          const link = document.createElement('a');
-          link.className = 'btn';
-          link.href = `https://apps.apple.com/jp/app/id${APP_ID}`;
-          link.textContent = 'App Storeで入手';
-          slot.replaceChildren(link);
-        });
-      })
-      .catch(() => {});
-  }
 })();
